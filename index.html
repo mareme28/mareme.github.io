@@ -1,155 +1,883 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <title>MAREME HANNE BATHILY | CV et Projets</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mareme Hanne Bathily | CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush: #fdf1f6;
+    --blush-deep: #ffe3ee;
+    --pink: #f4a6c9;
+    --pink-strong: #ec7fb2;
+    --lilac: #cdb4f0;
+    --lilac-deep: #b18ef0;
+    --plum: #6b2255;
+    --plum-soft: #8a3d70;
+    --gold: #f3c98b;
+    --ink: #4a2b45;
+    --white: #ffffff;
+    --card-border: #f3d9ea;
+    --bg-page: #ffffff;
+  }
+
+  html{ scroll-behavior: smooth; }
+
+  [data-theme="dark"]{
+    --blush: #2a1626;
+    --blush-deep: #3a1f34;
+    --pink: #e78bb8;
+    --pink-strong: #ec7fb2;
+    --lilac: #b18ef0;
+    --lilac-deep: #9a6ee8;
+    --plum: #ffd3ec;
+    --plum-soft: #f4b8d8;
+    --gold: #f3c98b;
+    --ink: #f3e4ef;
+    --white: #241221;
+    --card-border: #4a2740;
+    --bg-page: #1c0f1a;
+  }
+
+  *{ box-sizing: border-box; }
+
+  body{
+    margin:0;
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(180deg, var(--blush) 0%, var(--bg-page) 12%, var(--bg-page) 88%, var(--blush) 100%);
+    color: var(--ink);
+    line-height: 1.65;
+    transition: background 0.4s ease, color 0.4s ease;
+  }
+
+  h1,h2,h3{ font-family: 'Fraunces', serif; }
+
+  /* ---------- progress bar ---------- */
+  #progress-bar{
+    position: fixed;
+    top:0; left:0;
+    height: 4px;
+    width:0%;
+    background: linear-gradient(90deg, var(--pink-strong), var(--lilac-deep));
+    z-index: 999;
+    transition: width 0.1s ease-out;
+  }
+
+  /* ---------- floating controls (top right) ---------- */
+  .floating-controls{
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 998;
+    display:flex;
+    gap:8px;
+  }
+  .icon-btn{
+    background: var(--white);
+    border: 1px solid var(--card-border);
+    color: var(--plum);
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    font-size: 18px;
+    box-shadow: 0 6px 16px -6px rgba(107,34,85,0.35);
+    transition: transform 0.2s ease;
+  }
+  .icon-btn:hover{ transform: scale(1.1) rotate(-6deg); }
+
+  /* ---------- back to top ---------- */
+  #back-to-top{
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 998;
+    background: linear-gradient(120deg, var(--pink-strong), var(--lilac-deep));
+    color:white;
+    border:none;
+    width: 48px; height:48px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor:pointer;
+    box-shadow: 0 10px 24px -8px rgba(107,34,85,0.5);
+    opacity:0;
+    pointer-events:none;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+  }
+  #back-to-top.show{ opacity:1; pointer-events:auto; transform:translateY(0); }
+
+  /* ---------- PDF button ---------- */
+  #pdf-btn{
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: 998;
+    background: var(--white);
+    color: var(--plum);
+    border: 1px solid var(--card-border);
+    padding: 12px 20px;
+    border-radius: 999px;
+    font-family:'Quicksand',sans-serif;
+    font-weight:700;
+    font-size: 13px;
+    cursor:pointer;
+    box-shadow: 0 10px 24px -10px rgba(107,34,85,0.4);
+    display:flex; align-items:center; gap:8px;
+  }
+  #pdf-btn:hover{ background: var(--blush-deep); }
+
+  /* ---------- TOC ---------- */
+  #toc{
+    position: fixed;
+    top: 50%;
+    left: 18px;
+    transform: translateY(-50%);
+    z-index: 900;
+    display:flex;
+    flex-direction:column;
+    gap: 10px;
+  }
+  #toc a{
+    width: 12px; height:12px;
+    border-radius:50%;
+    background: var(--card-border);
+    display:block;
+    position:relative;
+    transition: all 0.25s ease;
+  }
+  #toc a::after{
+    content: attr(data-label);
+    position:absolute;
+    left: 22px;
+    top:50%;
+    transform: translateY(-50%);
+    white-space:nowrap;
+    background: var(--plum);
+    color:white;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight:600;
+    opacity:0;
+    pointer-events:none;
+    transition: opacity 0.2s ease;
+  }
+  #toc a:hover::after{ opacity:1; }
+  #toc a.active{ background: var(--pink-strong); transform: scale(1.4); }
+
+  @media (max-width: 900px){
+    #toc{ display:none; }
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position: relative;
+    overflow: hidden;
+    text-align:center;
+    padding: 80px 24px 60px;
+    background: linear-gradient(135deg, var(--pink-strong) 0%, var(--lilac-deep) 55%, var(--plum) 100%);
+    color: white;
+  }
+  header::before, header::after{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    opacity:0.25;
+    background: white;
+    filter: blur(2px);
+  }
+  header::before{ width:180px; height:180px; top:-60px; left:-60px; }
+  header::after{ width:260px; height:260px; bottom:-120px; right:-80px; }
+
+  header .eyebrow{
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 600;
+    opacity: 0.9;
+    margin: 0 0 14px;
+  }
+  header h1{
+    font-size: clamp(34px, 5vw, 54px);
+    font-weight: 700;
+    margin: 0 0 10px;
+    font-style: italic;
+    text-shadow: 0 2px 18px rgba(0,0,0,0.12);
+  }
+  header p.role{
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0;
+    opacity: 0.95;
+  }
+  header .tags{
+    margin-top: 26px;
+    display:flex;
+    flex-wrap: wrap;
+    justify-content:center;
+    gap:10px;
+  }
+  header .tags span{
+    background: rgba(255,255,255,0.22);
+    border: 1px solid rgba(255,255,255,0.5);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    backdrop-filter: blur(4px);
+  }
+
+  /* ---------- timeline ---------- */
+  #timeline-wrap{
+    max-width: 960px;
+    margin: -34px auto 0;
+    padding: 0 20px;
+    position: relative;
+    z-index: 3;
+  }
+  #timeline{
+    background: var(--white);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 22px 26px;
+    display:flex;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 18px 40px -20px rgba(107,34,85,0.25);
+    overflow-x:auto;
+  }
+  .tl-item{
+    text-decoration:none;
+    color: var(--ink);
+    text-align:center;
+    flex: 1;
+    min-width: 130px;
+    position:relative;
+    padding-top: 22px;
+  }
+  .tl-item::before{
+    content:"";
+    position:absolute;
+    top:0; left:50%;
+    transform: translateX(-50%);
+    width: 14px; height:14px;
+    border-radius:50%;
+    background: var(--pink-strong);
+    border: 3px solid var(--blush-deep);
+  }
+  .tl-item::after{
+    content:"";
+    position:absolute;
+    top:6px; left:calc(50% + 10px);
+    width: calc(100% - 10px);
+    height: 2px;
+    background: var(--card-border);
+  }
+  .tl-item:last-child::after{ display:none; }
+  .tl-date{
+    display:block;
+    font-size: 11px;
+    font-weight:700;
+    color: var(--pink-strong);
+    text-transform:uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  .tl-title{ font-size: 13px; font-weight:700; color: var(--plum); }
+  @media (max-width: 700px){
+    #timeline{ justify-content:flex-start; }
+  }
+
+  /* ---------- layout ---------- */
+  main{
+    max-width: 960px;
+    margin: 30px auto 40px;
+    padding: 0 20px;
+    position: relative;
+    z-index: 2;
+  }
+
+  section{
+    background: var(--white);
+    border-radius: 22px;
+    padding: 34px 38px;
+    margin-bottom: 26px;
+    box-shadow: 0 18px 40px -20px rgba(107,34,85,0.25);
+    border: 1px solid var(--card-border);
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  section.in-view{ opacity:1; transform: translateY(0); }
+
+  section h2{
+    color: var(--plum);
+    font-size: 24px;
+    font-style: italic;
+    margin: 0 0 6px;
+    display:flex;
+    align-items:center;
+    gap: 12px;
+  }
+  section h2::before{
+    content:"✦";
+    color: var(--pink-strong);
+    font-size: 18px;
+  }
+  .section-sub{
+    color: var(--pink-strong);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0 0 20px 30px;
+  }
+
+  p{ margin: 0 0 12px; }
+
+  ul{ margin:0; padding-left: 0; list-style: none; }
+  li{
+    position: relative;
+    padding-left: 26px;
+    margin-bottom: 16px;
+  }
+  li::before{
+    content:"❀";
+    position:absolute;
+    left:0;
+    top:2px;
+    color: var(--lilac-deep);
+    font-size: 14px;
+    transition: transform 0.3s ease;
+  }
+  li:hover::before{ transform: rotate(90deg) scale(1.2); }
+  li strong{ color: var(--plum-soft); }
+
+  .simple-list li::before{ content:"·"; font-size: 22px; top:-4px; color: var(--pink-strong); }
+
+  /* current badge */
+  .current-badge{
+    display:inline-block;
+    background: linear-gradient(120deg, var(--gold), var(--pink));
+    color: var(--plum);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-left: 10px;
+    vertical-align: middle;
+  }
+
+  /* skills */
+  .skills{ display:flex; flex-wrap:wrap; gap:10px; }
+  .skills span{
+    background: linear-gradient(120deg, var(--blush-deep), var(--blush));
+    color: var(--plum);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    border: 1px solid var(--card-border);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select:none;
+  }
+  .skills span:hover{ transform: translateY(-3px); box-shadow: 0 8px 16px -8px rgba(107,34,85,0.4); }
+  .skills span.active-filter{
+    background: linear-gradient(120deg, var(--pink-strong), var(--lilac-deep));
+    color: white;
+    border-color: transparent;
+  }
+  .filter-hint{
+    font-size: 12px;
+    color: var(--pink-strong);
+    font-weight:600;
+    margin: 14px 0 0;
+    opacity: 0.85;
+  }
+
+  /* filterable projects */
+  #projets li{ transition: opacity 0.3s ease, transform 0.3s ease, max-height 0.3s ease; }
+  #projets li.hidden-item{
+    opacity: 0;
+    max-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow:hidden;
+    pointer-events:none;
+  }
+
+  /* details / accordion */
+  details{
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    background: var(--blush);
+  }
+  details summary{
+    cursor:pointer;
+    font-weight: 700;
+    color: var(--plum-soft);
+    list-style:none;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap: 10px;
+  }
+  details summary::-webkit-details-marker{ display:none; }
+  details summary::after{
+    content:"＋";
+    color: var(--pink-strong);
+    font-size: 16px;
+    transition: transform 0.25s ease;
+    flex-shrink:0;
+  }
+  details[open] summary::after{ transform: rotate(45deg); }
+  details .details-body{ margin-top: 12px; padding-left: 2px; }
+  details .details-body p{ margin: 0 0 8px; }
+
+  /* two-column grid for language / interests */
+  .grid-two{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 640px){
+    .grid-two{ grid-template-columns: 1fr; }
+    section{ padding: 26px 22px; }
+    header{ padding: 60px 18px 50px; }
+  }
+
+  /* animated language bars */
+  .lang-item{ margin-bottom: 16px; }
+  .lang-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom: 6px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .lang-level-label{
+    font-size: 11px;
+    font-weight: 700;
+    color: white;
+    background: var(--pink-strong);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .lang-level-label.learning{ background: var(--lilac-deep); }
+  .lang-track{
+    width: 100%;
+    height: 8px;
+    background: var(--blush-deep);
+    border-radius: 999px;
+    overflow:hidden;
+  }
+  .lang-fill{
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--pink-strong), var(--lilac-deep));
+    transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .meta{
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--pink-strong);
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+    display:block;
+  }
+
+  footer{
+    text-align:center;
+    padding: 30px 20px 90px;
+    color: var(--plum-soft);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  footer span{ color: var(--pink-strong); }
+
+  /* ---------- print ---------- */
+  @media print{
+    #toc, #back-to-top, #pdf-btn, .floating-controls, #progress-bar, #timeline-wrap{ display:none !important; }
+    section{ opacity:1 !important; transform:none !important; box-shadow:none; border:1px solid #eee; }
+    body{ background: white; }
+  }
+</style>
 </head>
 <body>
 
+<div id="progress-bar"></div>
+
+<div class="floating-controls">
+  <button class="icon-btn" id="theme-toggle" title="Changer de thème" aria-label="Changer de thème">🌙</button>
+</div>
+
+<nav id="toc">
+  <a href="#about" data-label="À propos"></a>
+  <a href="#parcours" data-label="Parcours"></a>
+  <a href="#labo" data-label="Assistanat labo"></a>
+  <a href="#competences" data-label="Compétences"></a>
+  <a href="#projets" data-label="Projets universitaires"></a>
+  <a href="#stage" data-label="Stage biomédical"></a>
+  <a href="#equipe" data-label="PFE équipe"></a>
+  <a href="#heli" data-label="Héli"></a>
+  <a href="#comite" data-label="Comité"></a>
+  <a href="#langues" data-label="Langues"></a>
+</nav>
+
+<button id="back-to-top" title="Retour en haut" aria-label="Retour en haut">↑</button>
+<button id="pdf-btn">⬇ Télécharger en PDF</button>
+
 <header>
-  <h1>MAREME HANNE BATHILY</h1>
-  <p>Étudiant en génie informatique et électrique</p>
+  <p class="eyebrow">Curriculum Vitæ</p>
+  <h1>Mareme Hanne Bathily</h1>
+  <p class="role">Étudiante en génie informatique et électrique · Assistante de recherche</p>
+  <div class="tags">
+    <span>Systèmes embarqués</span>
+    <span>Recherche biomédicale</span>
+    <span>Intelligence artificielle</span>
+    <span>Jumeau numérique</span>
+  </div>
 </header>
 
-<section>
-  <h2>À propos de moi</h2>
-  <p>
-    Étudiant en génie informatique et électrique, passionné par les systèmes
-    embarqués, la programmation et les technologies appliquées.
-    J’aime travailler sur des projets concrets mêlant logiciel et matériel.
-    Curieux et motivé, j'aime apprendre de nouvelles langues et découvrir
-    films, séries et dramas.
-  </p>
-</section>
-
-<section>
-  <h2>Parcours académique</h2>
-  <ul>
-    <li>Baccalauréat en génie informatique – UQTR</li>
-  </ul>
-</section>
-
-<section>
-  <h2>Compétences techniques</h2>
-  <div class="skills">
-    <span>Python</span>
-    <span>C / C++</span>
-    <span>MATLAB</span>
-    <span>LabVIEW</span>
-    <span>SolidWorks</span>
-    <span>Unity</span>
-    <span>SUMO</span>
-    <span>Électronique</span>
-    <span>STM32 / Embedded</span>
-    <span>Altium</span>
-    <span>Machine Learning</span>
-    <span>Linux embarqué</span>
-    <span>Automatisation Festo</span>
+<div id="timeline-wrap">
+  <div id="timeline">
+    <a class="tl-item" href="#stage">
+      <span class="tl-date">Mai 2025 – Jan 2026</span>
+      <span class="tl-title">Stage biomédical</span>
+    </a>
+    <a class="tl-item" href="#heli">
+      <span class="tl-date">PFE individuel</span>
+      <span class="tl-title">Robot Héli</span>
+    </a>
+    <a class="tl-item" href="#equipe">
+      <span class="tl-date">PFE équipe</span>
+      <span class="tl-title">Jumeau numérique</span>
+    </a>
+    <a class="tl-item" href="#labo">
+      <span class="tl-date">Actuel</span>
+      <span class="tl-title">Assistanat de recherche</span>
+    </a>
   </div>
-</section>
+</div>
 
-<section>
-  <h2>Projets universitaires détaillés</h2>
-  <ul>
-    <li>
-      <strong>Véhicule autonome à chenilles :</strong>
-      Conception d’un véhicule autonome avec moteurs CC contrôlés par driver L298N et PWM à 2 kHz, modes automatique et manuel, suivi de la vitesse en temps réel avec capteurs à effet Hall, interface graphique sur écran LCD 240x320 affichant heure, date et données système. STM32CubeIDE, PWM, timers, SPI.
-    </li>
-    <li>
-      <strong>Système Linux embarqué pour Raspberry Pi 5 :</strong>
-      Développement d’un environnement Linux embarqué en configurant U-Boot, BusyBox et initramfs. Compilation et déploiement avec Crosstool-NG, testé sous QEMU et sur Raspberry Pi 5.
-    </li>
-    <li>
-      <strong>Analyse fréquentielle et Machine Learning avec Matlab :</strong>
-      Traitement de signaux bruités (musculaires), extraction de composantes fréquentielles avec transformée de Fourier. Création de modèles de Machine Learning supervisé pour classification et régression.
-    </li>
-    <li>
-      <strong>Conception d’un PCB avec Altium :</strong>
-      Réalisation complète d’un circuit imprimé : schéma électronique, routage, placement et optimisation des composants.
-    </li>
-    <li>
-      <strong>Intelligence Artificielle avec Python :</strong>
-      Développement d’algorithmes d’apprentissage automatique pour analyse et prédiction de données.
-    </li>
-    <li>
-      <strong>Automatisation de station Festo :</strong>
-      Programmation et intégration de capteurs et actionneurs pour automatiser des processus industriels simulés.
-    </li>
-  </ul>
-</section>
+<main>
 
-<section>
-  <h2>Stage en recherche d'ingénierie biomédicale (mai 2025 - janvier 2026)</h2>
-  <ul>
-    <li>
-      Développement d’un logiciel MATLAB pour analyser automatiquement des courbes biomécaniques : détection de pics, calculs, export Excel, interface utilisateur.
-    </li>
-    <li>
-      Création d’un VI LabVIEW pour visualiser et enregistrer en temps réel les données de 3 plateformes de force synchronisées.
-    </li>
-    <li>
-      Conception 3D sous SolidWorks de boîtiers pour Arduino et potentiomètre : optimisation des dimensions et assemblages.
-    </li>
-     </li>
-       L'objectif était faire un code Matlab capable d'analyser les courbes de manipulations données par une professeure du département de chiropratique.
-       La courbe de manipulation est une manière de décrire l'action précise et contrôlée d'une manipulation chiropratique, qui vise à rétablir le mouvement articulaire et la fonction du corps. Le chiropraticien utilise ses mains pour appliquer une force rapide et dirigée sur une articulation qui a une mobilité limitée ou est bloquée.
-       Le code devait détecter automatiquement 3 points sur la courbe : le maximum le peak force, le peak preload et le début du Thrust initiation.
-     </li>
-  </ul>
-</section>
+  <section id="about">
+    <h2>À propos de moi</h2>
+    <p>
+      Étudiante en génie informatique et électrique, passionnée par les systèmes
+      embarqués, la programmation et les technologies appliquées.
+      J'aime travailler sur des projets concrets mêlant logiciel et matériel.
+      Curieuse et motivée, j'aime apprendre de nouvelles langues et découvrir
+      films, séries et dramas.
+    </p>
+  </section>
 
-<section>
-  <h2>Projet de fin d'étude en équipe</h2>
-  <ul>
-    <li>
-      <strong>Responsable Simulation du Trafic – Jumeau numérique Smart City :</strong>
-      Dans ce contexte, le présent projet vise à élaborer un jumeau numérique expérimental d’une portion de Trois-Rivières, intégrant modélisation 3D, simulation énergétique, intelligence artificielle et communication entre systèmes physiques et virtuels.Création du réseau routier (1 km²) et carrefour dans SUMO/NetEdit, génération de scénarios réalistes avec Python, analyse des performances : débit, temps d’attente, congestion. Production des données utilisées pour l’IA et optimisation des feux. Interface 3D avec Unity.
-    </li>
-  </ul>
-</section>
+  <section id="parcours">
+    <h2>Parcours académique</h2>
+    <ul class="simple-list">
+      <li>Baccalauréat en génie informatique – UQTR</li>
+    </ul>
+  </section>
 
-<section>
-  <h2>Membre du comité de programme premier cycle</h2>
-  <ul>
-    <li>Représentation des étudiants du programme de génie informatique/électrique au sein du comité.</li>
-    <li>Participation aux discussions sur l’amélioration du programme, des cours et de l’expérience étudiante.</li>
-    <li>Contribution aux décisions concernant la structure des cours, les évaluations et la qualité de l’enseignement.</li>
-  </ul>
-</section>
+  <section id="labo">
+    <h2>Assistante de recherche en laboratoire <span class="current-badge">Actuel</span></h2>
+    <p class="section-sub">Poste en cours</p>
+    <ul>
+      <li>
+        <strong>Gestion des commandes de matériel :</strong> planification, sélection des fournisseurs et suivi des commandes d'équipements et de composants nécessaires aux projets du laboratoire.
+      </li>
+      <li>
+        <strong>Travail sur mon projet de fin d'études (PFE) :</strong> avancement du volet simulation de trafic pour le jumeau numérique de Trois-Rivières, en parallèle des activités du laboratoire.
+      </li>
+      <li>
+        <strong>Collaboration avec des étudiants aux cycles supérieurs :</strong> soutien et échanges avec des étudiants au doctorat et à la maîtrise sur leurs projets de recherche, partage de connaissances techniques et coordination des tâches en laboratoire.
+      </li>
+    </ul>
+  </section>
 
-<section>
-  <h2>Objectif</h2>
-  <p>
-    Développer mes compétences techniques et contribuer à des projets innovants
-    dans les domaines de l’ingénierie informatique, biomédicale, électronique et des systèmes automatisés.
-  </p>
-</section>
+  <section id="competences">
+    <h2>Compétences techniques</h2>
+    <div class="skills">
+      <span data-tag="ia">Python</span>
+      <span data-tag="embarque">C / C++</span>
+      <span data-tag="logiciel">MATLAB</span>
+      <span data-tag="logiciel">LabVIEW</span>
+      <span data-tag="mecanique">SolidWorks</span>
+      <span data-tag="simulation">Unity</span>
+      <span data-tag="simulation">SUMO</span>
+      <span data-tag="embarque">Électronique</span>
+      <span data-tag="embarque">STM32 / Embedded</span>
+      <span data-tag="embarque">Altium</span>
+      <span data-tag="ia">Machine Learning</span>
+      <span data-tag="embarque">Linux embarqué</span>
+      <span data-tag="automatisation">Automatisation Festo</span>
+    </div>
+    <p class="filter-hint">✨ Clique sur une compétence pour filtrer les projets universitaires liés.</p>
+  </section>
 
-  <section>
-  <h2>Langues</h2>
-  <ul>
-    <li>Français : courant</li>
-    <li>Anglais : niveau intermédiaire</li>
-    <li>Espagnol : en apprentissage</li>
-    <li>Chinois : en apprentissage</li>
-    <li>Japonais : en apprentissage</li>
-    <li>Turc : en apprentissage</li>
-    <li>Coréen : en apprentissage</li>
-  </ul>
-</section>
-  
-<section>
-  <h2>Centres d’intérêt</h2>
-  <p>
-    Apprentissage de nouvelles langues, exploration de technologies embarquées,
-    programmation, films, séries, dramas, systèmes automatisés.
-  </p>
-</section>
+  <section id="projets">
+    <h2>Projets universitaires détaillés</h2>
+    <ul>
+      <li data-tags="embarque">
+        <strong>Véhicule autonome à chenilles :</strong>
+        Conception d'un véhicule autonome avec moteurs CC contrôlés par driver L298N et PWM à 2 kHz, modes automatique et manuel, suivi de la vitesse en temps réel avec capteurs à effet Hall, interface graphique sur écran LCD 240x320 affichant heure, date et données système. STM32CubeIDE, PWM, timers, SPI.
+      </li>
+      <li data-tags="embarque">
+        <strong>Système Linux embarqué pour Raspberry Pi 5 :</strong>
+        Développement d'un environnement Linux embarqué en configurant U-Boot, BusyBox et initramfs. Compilation et déploiement avec Crosstool-NG, testé sous QEMU et sur Raspberry Pi 5.
+      </li>
+      <li data-tags="ia logiciel">
+        <strong>Analyse fréquentielle et Machine Learning avec Matlab :</strong>
+        Traitement de signaux bruités (musculaires), extraction de composantes fréquentielles avec transformée de Fourier. Création de modèles de Machine Learning supervisé pour classification et régression.
+      </li>
+      <li data-tags="embarque">
+        <strong>Conception d'un PCB avec Altium :</strong>
+        Réalisation complète d'un circuit imprimé : schéma électronique, routage, placement et optimisation des composants.
+      </li>
+      <li data-tags="ia">
+        <strong>Intelligence Artificielle avec Python :</strong>
+        Développement d'algorithmes d'apprentissage automatique pour analyse et prédiction de données.
+      </li>
+      <li data-tags="automatisation">
+        <strong>Automatisation de station Festo :</strong>
+        Programmation et intégration de capteurs et actionneurs pour automatiser des processus industriels simulés.
+      </li>
+    </ul>
+  </section>
+
+  <section id="stage">
+    <h2>Stage en recherche d'ingénierie biomédicale</h2>
+    <span class="meta">Mai 2025 – Janvier 2026</span>
+    <ul>
+      <li>
+        Développement d'un logiciel MATLAB pour analyser automatiquement des courbes biomécaniques : détection de pics, calculs, export Excel, interface utilisateur.
+      </li>
+      <li>
+        Création d'un VI LabVIEW pour visualiser et enregistrer en temps réel les données de 3 plateformes de force synchronisées.
+      </li>
+      <li>
+        Conception 3D sous SolidWorks de boîtiers pour Arduino et potentiomètre : optimisation des dimensions et assemblages.
+      </li>
+    </ul>
+    <details>
+      <summary>Détails du projet : analyse des courbes de manipulation chiropratique</summary>
+      <div class="details-body">
+        <p>L'objectif était de créer un code Matlab capable d'analyser les courbes de manipulation fournies par une professeure du département de chiropratique.</p>
+        <p>La courbe de manipulation décrit l'action précise et contrôlée d'une manipulation chiropratique, qui vise à rétablir le mouvement articulaire et la fonction du corps : le chiropraticien applique une force rapide et dirigée sur une articulation à mobilité limitée ou bloquée.</p>
+        <p>Le code devait détecter automatiquement trois points sur la courbe : le peak force, le peak preload et le début du Thrust initiation.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="equipe">
+    <h2>Projet de fin d'études en équipe</h2>
+    <ul>
+      <li>
+        <strong>Responsable Simulation du Trafic – Jumeau numérique Smart City :</strong>
+        Ce projet vise à élaborer un jumeau numérique expérimental d'une portion de Trois-Rivières, intégrant modélisation 3D, simulation énergétique, intelligence artificielle et communication entre systèmes physiques et virtuels. Création du réseau routier (1 km²) et carrefour dans SUMO/NetEdit, génération de scénarios réalistes avec Python, analyse des performances : débit, temps d'attente, congestion. Production des données utilisées pour l'IA et optimisation des feux. Interface 3D avec Unity.
+      </li>
+    </ul>
+  </section>
+
+  <section id="heli">
+    <h2>Projet individuel — Héli, robot à deux bras</h2>
+    <span class="meta">Reconnaissance de gestes de la main pour le contrôle robotique</span>
+
+    <details open>
+      <summary>Introduction</summary>
+      <div class="details-body">
+        <p>Héli est un robot à deux bras développé dans le cadre du projet de fin d'études. L'objectif est de concevoir et d'intégrer un module de reconnaissance de gestes de la main permettant de contrôler en temps réel les mouvements des bras robotiques, en utilisant la caméra stéréo et le Raspberry Pi déjà embarqués dans le système.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Problématique</summary>
+      <div class="details-body">
+        <p>Comment permettre au bras robotique d'interpréter en temps réel les gestes de la main afin d'exécuter intuitivement les mouvements demandés, en utilisant la caméra et le Raspberry Pi déjà intégrés au système ?</p>
+      </div>
+    </details>
+    <details>
+      <summary>Objectif</summary>
+      <div class="details-body">
+        <p>Développer et intégrer un module de reconnaissance de gestes de la main permettant de contrôler en temps réel les mouvements d'un bras robotique, tout en offrant un retour vocal naturel via le robot Héli.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="comite">
+    <h2>Membre du comité de programme premier cycle</h2>
+    <ul>
+      <li>Représentation des étudiants du programme de génie informatique/électrique au sein du comité.</li>
+      <li>Participation aux discussions sur l'amélioration du programme, des cours et de l'expérience étudiante.</li>
+      <li>Contribution aux décisions concernant la structure des cours, les évaluations et la qualité de l'enseignement.</li>
+    </ul>
+  </section>
+
+  <section id="objectif">
+    <h2>Objectif</h2>
+    <p>
+      Développer mes compétences techniques et contribuer à des projets innovants
+      dans les domaines de l'ingénierie informatique, biomédicale, électronique et des systèmes automatisés.
+    </p>
+  </section>
+
+  <section id="langues">
+    <div class="grid-two">
+      <div>
+        <h2>Langues</h2>
+        <div class="lang-item">
+          <div class="lang-top"><span>Français</span><span class="lang-level-label">Courant</span></div>
+          <div class="lang-track"><div class="lang-fill" data-width="100"></div></div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-top"><span>Anglais</span><span class="lang-level-label">C1</span></div>
+          <div class="lang-track"><div class="lang-fill" data-width="85"></div></div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-top"><span>Espagnol</span><span class="lang-level-label learning">En apprentissage</span></div>
+          <div class="lang-track"><div class="lang-fill" data-width="25"></div></div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-top"><span>Chinois</span><span class="lang-level-label learning">En apprentissage</span></div>
+          <div class="lang-track"><div class="lang-fill" data-width="20"></div></div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-top"><span>Japonais</span><span class="lang-level-label learning">En apprentissage</span></div>
+          <div class="lang-track"><div class="lang-fill" data-width="20"></div></div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-top"><span>Turc</span><span class="lang-level-label learning">En apprentissage</span></div>
+          <div class="lang-track"><div class="lang-fill" data-width="15"></div></div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-top"><span>Coréen</span><span class="lang-level-label learning">En apprentissage</span></div>
+          <div class="lang-track"><div class="lang-fill" data-width="15"></div></div>
+        </div>
+      </div>
+      <div>
+        <h2>Centres d'intérêt</h2>
+        <p>
+          Apprentissage de nouvelles langues, exploration de technologies embarquées,
+          programmation, films, séries, dramas, systèmes automatisés.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
 
 <footer>
-  © 2026 – MAREME HANNE BATHILY
+  © 2026 — <span>Mareme Hanne Bathily</span>
 </footer>
+
+<script>
+  // ---- progress bar ----
+  const progressBar = document.getElementById('progress-bar');
+  function updateProgress(){
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    progressBar.style.width = (scrolled || 0) + '%';
+  }
+  document.addEventListener('scroll', updateProgress);
+  updateProgress();
+
+  // ---- back to top ----
+  const backBtn = document.getElementById('back-to-top');
+  document.addEventListener('scroll', () => {
+    if(window.scrollY > 400){ backBtn.classList.add('show'); }
+    else{ backBtn.classList.remove('show'); }
+  });
+  backBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+  // ---- pdf export ----
+  document.getElementById('pdf-btn').addEventListener('click', () => {
+    document.querySelectorAll('details').forEach(d => d.setAttribute('open',''));
+    window.print();
+  });
+
+  // ---- theme toggle ----
+  const themeBtn = document.getElementById('theme-toggle');
+  themeBtn.addEventListener('click', () => {
+    const html = document.documentElement;
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    themeBtn.textContent = isDark ? '🌙' : '☀️';
+  });
+
+  // ---- scroll reveal ----
+  const sections = document.querySelectorAll('main section');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){ entry.target.classList.add('in-view'); }
+    });
+  }, {threshold: 0.12});
+  sections.forEach(s => revealObserver.observe(s));
+
+  // ---- language bar fill on scroll into view ----
+  const langSection = document.getElementById('langues');
+  const langObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        document.querySelectorAll('.lang-fill').forEach(bar => {
+          bar.style.width = bar.getAttribute('data-width') + '%';
+        });
+        langObserver.disconnect();
+      }
+    });
+  }, {threshold: 0.3});
+  if(langSection) langObserver.observe(langSection);
+
+  // ---- TOC scrollspy ----
+  const tocLinks = document.querySelectorAll('#toc a');
+  const tocMap = {};
+  tocLinks.forEach(link => { tocMap[link.getAttribute('href').substring(1)] = link; });
+  const tocObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const link = tocMap[entry.target.id];
+      if(!link) return;
+      if(entry.isIntersecting){
+        tocLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  }, {rootMargin: '-40% 0px -50% 0px'});
+  sections.forEach(s => { if(tocMap[s.id]) tocObserver.observe(s); });
+
+  // ---- skill filter ----
+  const skillTags = document.querySelectorAll('.skills span[data-tag]');
+  const projectItems = document.querySelectorAll('#projets li[data-tags]');
+  let activeFilter = null;
+  skillTags.forEach(tag => {
+    tag.addEventListener('click', () => {
+      const value = tag.getAttribute('data-tag');
+      if(activeFilter === value){
+        activeFilter = null;
+        skillTags.forEach(t => t.classList.remove('active-filter'));
+        projectItems.forEach(li => li.classList.remove('hidden-item'));
+      } else {
+        activeFilter = value;
+        skillTags.forEach(t => t.classList.toggle('active-filter', t === tag));
+        projectItems.forEach(li => {
+          const tags = li.getAttribute('data-tags').split(' ');
+          li.classList.toggle('hidden-item', !tags.includes(value));
+        });
+        document.getElementById('projets').scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    });
+  });
+</script>
 
 </body>
 </html>
